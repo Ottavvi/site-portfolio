@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LS Fitnes · Moda fitness feminina</title>
+    <meta
+      name="description"
+      content="Leggings, tops, conjuntos e shorts fitness femininos. Escolha suas peças e finalize o pedido pelo WhatsApp."
+    />
+    <meta name="theme-color" content="#1d1b26" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/secoes.css" />
+    <link rel="stylesheet" href="css/vitrine.css" />
+    <link rel="stylesheet" href="css/sacola.css" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <p style="margin: 0; padding: 0.5rem 1rem; text-align: center; background: #f5e8ee; color: #272027">
+      Vitrine em demonstração. Produtos, preços e condições de compra são exemplos. O WhatsApp da loja ainda será
+      cadastrado.
+    </p>
+
+    <div class="faixa" data-faixa></div>
+
+    <header class="topo">
+      <div class="container topo__linha">
+        <button
+          class="botao-icone topo__menu"
+          type="button"
+          data-menu-botao
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span data-icone="menu"></span>
+        </button>
+        <a class="marca" href="#inicio" data-nome-loja></a>
+        <nav class="nav" id="menu" data-menu aria-label="Principal">
+          <a href="#loja">Coleção</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#medidas">Medidas</a>
+          <a href="#como-comprar">Como comprar</a>
+          <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <button class="botao-icone topo__sacola" type="button" data-sacola-abrir aria-label="Abrir sacola">
+          <span data-icone="sacola"></span>
+          <span class="contador" data-contador hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio">
+        <div class="container hero__grade">
+          <div class="hero__texto">
+            <p class="sobretitulo">Moda fitness feminina</p>
+            <h1 class="hero__titulo">Feita para<br /><em>se mover</em><br />com você.</h1>
+            <p class="hero__sub">
+              Leggings, tops e conjuntos que acompanham do aquecimento ao último minuto do treino. Escolha suas peças,
+              monte a sacola e finalize pelo WhatsApp.
+            </p>
+            <div class="hero__acoes">
+              <a class="botao botao--principal" href="#loja">Ver coleção <span data-icone="seta"></span></a>
+              <a class="botao botao--contorno" data-whats href="#"
+                ><span data-icone="whatsapp"></span> Falar com a loja</a
+              >
+            </div>
+          </div>
+          <div class="hero__arte" aria-hidden="true">
+            <div class="hero__forma"></div>
+            <div
+              class="hero__peca hero__peca--1"
+              style="--tom: #fbe0e9"
+              data-ilustracao="legging"
+              data-cor="#e2366f"
+            ></div>
+            <div class="hero__peca hero__peca--2" style="--tom: #ecebfb" data-ilustracao="top" data-cor="#8f7fd6"></div>
+            <div
+              class="hero__peca hero__peca--3"
+              style="--tom: #e3eef0"
+              data-ilustracao="shorts"
+              data-cor="#1f5f6b"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vantagens" aria-label="Vantagens">
+        <ul class="container vantagens__lista">
+          <li>
+            <span data-icone="caminhao"></span>
+            <div><strong>Enviamos para todo o Brasil</strong><span>Ou retire na loja</span></div>
+          </li>
+          <li>
+            <span data-icone="troca"></span>
+            <div><strong>Troca fácil</strong><span>Combinada pelo WhatsApp</span></div>
+          </li>
+          <li>
+            <span data-icone="cartao"></span>
+            <div><strong>Pix ou cartão</strong><span>Parcelamento sem juros</span></div>
+          </li>
+          <li>
+            <span data-icone="regua"></span>
+            <div><strong>Guia de medidas</strong><span>Acerte o tamanho de primeira</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao" id="categorias">
+        <div class="container">
+          <h2 class="titulo-secao">Compre por categoria</h2>
+          <ul class="categorias" data-categorias></ul>
+        </div>
+      </section>
+
+      <section class="secao secao--loja" id="loja">
+        <div class="container">
+          <div class="loja__topo">
+            <h2 class="titulo-secao">Coleção</h2>
+            <p class="loja__contagem" data-contagem aria-live="polite"></p>
+          </div>
+          <div class="filtros">
+            <div class="filtros__chips" data-filtro-categorias role="group" aria-label="Categoria"></div>
+            <div class="filtros__selects">
+              <label class="select">
+                <span>Tamanho</span>
+                <select data-filtro-tamanho></select>
+              </label>
+              <label class="select">
+                <span>Ordenar</span>
+                <select data-ordem>
+                  <option value="relevancia">Destaques</option>
+                  <option value="novidades">Novidades</option>
+                  <option value="menor">Menor preço</option>
+                  <option value="maior">Maior preço</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="grade" data-grade></div>
+        </div>
+      </section>
+
+      <section class="secao" id="como-comprar">
+        <div class="container">
+          <h2 class="titulo-secao">Como comprar</h2>
+          <ol class="passos">
+            <li>
+              <strong>Escolha as peças</strong><span>Selecione cor, tamanho e quantidade e adicione à sacola.</span>
+            </li>
+            <li>
+              <strong>Revise a sacola</strong><span>Informe seu nome, como quer receber e a forma de pagamento.</span>
+            </li>
+            <li>
+              <strong>Envie pelo WhatsApp</strong
+              ><span>O pedido vai pronto na mensagem. A loja confirma estoque, frete e pagamento.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="secao secao--suave" id="medidas">
+        <div class="container medidas">
+          <div>
+            <h2 class="titulo-secao">Guia de medidas</h2>
+            <p>
+              Meça com uma fita métrica, sem apertar. Se ficar entre dois tamanhos, prefira o maior para peças de
+              compressão alta.
+            </p>
+            <ul class="medidas__dicas">
+              <li><strong>Busto:</strong> na parte mais volumosa do peito.</li>
+              <li><strong>Cintura:</strong> na parte mais fina do tronco.</li>
+              <li><strong>Quadril:</strong> na parte mais larga do quadril.</li>
+            </ul>
+          </div>
+          <div class="tabela-rolagem">
+            <table class="tabela">
+              <caption class="sr">
+                Medidas em centímetros por tamanho
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tamanho</th>
+                  <th scope="col">Busto</th>
+                  <th scope="col">Cintura</th>
+                  <th scope="col">Quadril</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">PP</th>
+                  <td>76–82</td>
+                  <td>58–62</td>
+                  <td>84–90</td>
+                </tr>
+                <tr>
+                  <th scope="row">P</th>
+                  <td>82–88</td>
+                  <td>62–68</td>
+                  <td>90–96</td>
+                </tr>
+                <tr>
+                  <th scope="row">M</th>
+                  <td>88–94</td>
+                  <td>68–74</td>
+                  <td>96–102</td>
+                </tr>
+                <tr>
+                  <th scope="row">G</th>
+                  <td>94–100</td>
+                  <td>74–80</td>
+                  <td>102–108</td>
+                </tr>
+                <tr>
+                  <th scope="row">GG</th>
+                  <td>100–108</td>
+                  <td>80–88</td>
+                  <td>108–116</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="tabela__nota">Medidas em centímetros.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao" id="duvidas">
+        <div class="container duvidas">
+          <h2 class="titulo-secao">Dúvidas frequentes</h2>
+          <div class="perguntas">
+            <details>
+              <summary>Como faço meu pedido?</summary>
+              <p>
+                Monte sua sacola aqui no site e toque em “Enviar pedido pelo WhatsApp”. A mensagem já vai com as peças,
+                cores e tamanhos. A loja responde confirmando o estoque, o frete e o pagamento.
+              </p>
+            </details>
+            <details>
+              <summary>Quais as formas de pagamento?</summary>
+              <p>
+                Aceitamos <span data-pagamentos-texto></span>. O pagamento é combinado pelo WhatsApp depois que a loja
+                confirma o pedido.
+              </p>
+            </details>
+            <details>
+              <summary>Vocês enviam para minha cidade?</summary>
+              <p>
+                Enviamos para todo o Brasil. O valor e o prazo do frete são calculados pelo seu CEP e informados no
+                WhatsApp antes do pagamento.
+              </p>
+            </details>
+            <details>
+              <summary>Posso trocar se não servir?</summary>
+              <p>
+                Pode. Fale com a loja pelo WhatsApp com a peça sem uso e com a etiqueta para combinar a troca por outro
+                tamanho ou cor.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__grade">
+        <div>
+          <p class="marca marca--rodape" data-nome-loja></p>
+          <p class="rodape__texto">Moda fitness feminina.</p>
+          <p class="rodape__texto" data-cidade></p>
+        </div>
+        <ul class="rodape__links">
+          <li>
+            <a data-whats href="#"><span data-icone="whatsapp"></span> WhatsApp</a>
+          </li>
+          <li data-link="instagram">
+            <a href="#" target="_blank" rel="noopener"><span data-icone="instagram"></span> Instagram</a>
+          </li>
+          <li data-link="email">
+            <a href="#"><span data-icone="email"></span> E-mail</a>
+          </li>
+        </ul>
+      </div>
+      <p class="container rodape__final">
+        © <span data-ano></span> <span data-nome-loja></span>. Todos os direitos reservados.
+      </p>
+    </footer>
+
+    <a class="whats-flutuante" data-whats href="#" aria-label="Falar no WhatsApp"
+      ><span data-icone="whatsapp"></span
+    ></a>
+
+    <dialog class="produto-modal" data-produto-modal></dialog>
+
+    <dialog class="sacola" data-sacola aria-labelledby="sacola-titulo">
+      <div class="sacola__topo">
+        <h2 id="sacola-titulo">Sacola <span data-sacola-qtd></span></h2>
+        <button class="botao-icone" type="button" data-fechar-sacola aria-label="Fechar sacola">
+          <span data-icone="fechar"></span>
+        </button>
+      </div>
+      <div class="sacola__corpo">
+        <ul class="sacola__itens" data-sacola-itens></ul>
+        <div class="resumo" data-sacola-resumo hidden></div>
+        <form class="pedido" data-sacola-form hidden>
+          <h3>Finalizar pedido</h3>
+          <label class="campo">
+            <span>Seu nome</span>
+            <input name="nome" autocomplete="name" required />
+          </label>
+          <fieldset class="campo">
+            <legend>Como quer receber?</legend>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input type="radio" name="entrega" value="envio" checked /> <span>Envio</span></label
+              >
+              <label class="opcao" data-opcao-retirada
+                ><input type="radio" name="entrega" value="retirada" /> <span>Retirar na loja</span></label
+              >
+            </div>
+          </fieldset>
+          <label class="campo" data-campo-endereco>
+            <span>Endereço com CEP</span>
+            <textarea
+              name="endereco"
+              rows="3"
+              autocomplete="street-address"
+              placeholder="Rua, número, bairro, cidade e CEP"
+            ></textarea>
+          </label>
+          <label class="campo">
+            <span>Pagamento</span>
+            <select name="pagamento" data-pagamentos></select>
+          </label>
+          <label class="campo">
+            <span>Observação <small>(opcional)</small></span>
+            <input name="obs" placeholder="Ex.: é para presente" />
+          </label>
+          <button class="botao botao--whats botao--largo" type="submit">
+            <span data-icone="whatsapp"></span> Enviar pedido pelo WhatsApp
+          </button>
+          <p class="pedido__nota">O frete e o pagamento são confirmados pela loja na conversa.</p>
+          <button class="link pedido__esvaziar" type="button" data-esvaziar>Esvaziar sacola</button>
+        </form>
+      </div>
+    </dialog>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/produtos.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/icones.js"></script>
+    <script src="js/ilustracoes.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

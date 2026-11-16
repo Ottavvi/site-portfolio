@@ -1,0 +1,249 @@
+/* Sacola lateral e formulário do pedido. */
+
+.sacola {
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+}
+.sacola[open] {
+  display: flex;
+  flex-direction: column;
+  animation: deslizar 0.28s ease;
+}
+@keyframes deslizar {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.sacola__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px 14px 24px;
+  border-bottom: 1px solid var(--linha);
+  background: var(--superficie);
+}
+.sacola__topo h2 {
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.sacola__topo h2 span {
+  color: var(--tinta-2);
+  font-weight: 500;
+}
+
+.sacola__corpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 32px;
+}
+
+.sacola__itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sacola__vazia {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 64px 0;
+  color: var(--tinta-2);
+  text-align: center;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 14px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--linha);
+}
+.item__imagem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: 8px;
+  border-radius: var(--raio-pequeno);
+  background: var(--tom);
+  overflow: hidden;
+}
+.item__imagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.item__nome {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.item__variacao {
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+.item__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.item__preco {
+  font-weight: 600;
+}
+.item__remover {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--tinta-2);
+}
+.item__remover:hover {
+  background: var(--suave);
+  color: var(--erro);
+}
+
+.resumo {
+  padding-block: 20px;
+}
+.frete {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.frete__barra {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--linha);
+  overflow: hidden;
+}
+.frete__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--destaque);
+  transition: width 0.4s ease;
+}
+.resumo__linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.resumo__nota {
+  color: var(--tinta-2);
+  font-size: 14px;
+  text-align: right;
+}
+
+.pedido {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+.pedido h3 {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.campo {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.campo legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+.campo small {
+  color: var(--tinta-2);
+  font-weight: 400;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  background: var(--fundo);
+  font-size: 16px;
+  font-weight: 400;
+}
+.campo textarea {
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--tinta);
+  outline: none;
+}
+.campo[hidden] {
+  display: none;
+}
+
+.opcoes {
+  display: flex;
+  gap: 8px;
+}
+.opcao {
+  flex: 1;
+  position: relative;
+}
+.opcao input {
+  position: absolute;
+  opacity: 0;
+}
+.opcao span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 8px;
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  font-weight: 500;
+  cursor: pointer;
+}
+.opcao input:checked + span {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: #fff;
+}
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.pedido__nota {
+  margin-top: -6px;
+  color: var(--tinta-2);
+  font-size: 13px;
+  text-align: center;
+}
+.pedido__esvaziar {
+  justify-self: center;
+}
