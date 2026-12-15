@@ -31,6 +31,7 @@ fontes/                         Inter e Space Grotesk hospedadas no site (licen�
 404.html, sitemap.xml           página de erro (caminhos absolutos /site-portfolio/) e mapa do site
 projetos/                       projetos de exemplo (barbearia, gerenciador de tarefas, central de tempo)
 projetos/rota-municipal/        apresentação do Rota Municipal (cópia da pasta vitrine/ daquele repositório)
+projetos/chama-do-farol/        versão jogável de A Chama do Farol (cópia do repositório chama-do-farol)
 ```
 
 ## Atualizar a apresentação do Rota Municipal
@@ -38,6 +39,12 @@ projetos/rota-municipal/        apresentação do Rota Municipal (cópia da past
 O código do sistema é privado; aqui fica só a página de apresentação. Quando ela mudar, copie de novo
 `rota-municipal/vitrine/index.html` e `vitrine/imagens/` para `projetos/rota-municipal/`, mantendo a
 barra "Voltar ao portfólio" e o ícone que foram adicionados no topo da cópia.
+
+## A Chama do Farol (projetos/chama-do-farol)
+
+Cópia da versão HTML do jogo (repositório `chama-do-farol`, pasta `rpg-jogo` no computador). Quando o jogo mudar,
+copie de novo `index.html`, `css/` e `js/`, mantendo o link "← Portfólio" que fica no topo do `index.html` da cópia.
+A Taverna das Lendas precisa de servidor Node.js, por isso o card leva só ao código e às telas.
 
 ## Gerenciador de tarefas (projetos/tarefas)
 

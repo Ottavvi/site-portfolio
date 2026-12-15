@@ -104,6 +104,18 @@ const comandos = [
   ],
   [
     'projetos',
+    'Taverna das Lendas',
+    'https://github.com/Ottavvi/taverna-das-lendas',
+    'rpg dnd d&d mesa virtual dados fichas jogo'
+  ],
+  [
+    'projetos',
+    'A Chama do Farol',
+    url('projetos/chama-do-farol/'),
+    'jogo rpg game navegador pixel art godot'
+  ],
+  [
+    'projetos',
     EN ? 'Bancada: repair orders' : 'Bancada: ordens de serviço',
     url('projetos/bancada-os/'),
     'os assistencia tecnica conserto'

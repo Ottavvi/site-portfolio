@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Chama do Farol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="A Chama do Farol: RPG de exploração e combate tático por turnos que roda no navegador. Projeto do portfólio de Otávio." />
+  <style>.voltar-portfolio{position:fixed;top:8px;left:8px;z-index:9999;font:600 13px/1 system-ui,sans-serif;color:#ffd27a;background:#0b0a14cc;border:1px solid #ffd27a66;border-radius:8px;padding:6px 10px;text-decoration:none}.voltar-portfolio:hover{background:#1b1830}</style>
+</head>
+<body>
+  <a class="voltar-portfolio" href="../../#projetos">← Portfólio</a>
+  <div id="game">
+    <canvas id="screen" width="1280" height="960"></canvas>
+
+    <div id="hud" hidden>
+      <div class="hud-player" id="hud-player">
+        <div class="hud-portrait">
+          <canvas id="hud-face" width="96" height="96"></canvas>
+          <span id="hud-lv" class="hud-lv" title="Nível"></span>
+        </div>
+        <div class="hud-info">
+          <div class="hud-name"><span id="hud-name"></span><span id="hud-class"></span></div>
+          <div class="hbar hp" title="Vida"><i class="ghost" id="hp-ghost"></i><i class="fill" id="hp-fill"></i><span id="hp-text"></span></div>
+          <div class="hbar mp" title="Mana"><i class="ghost" id="mp-ghost"></i><i class="fill" id="mp-fill"></i><span id="mp-text"></span></div>
+          <div class="hbar xp" title="Experiência"><i class="fill" id="xp-fill"></i></div>
+        </div>
+      </div>
+      <div class="hud-side">
+        <div class="hud-gold" id="hud-gold-box"><span class="coin"></span><span id="hud-gold"></span></div>
+        <div id="hud-loc"></div>
+      </div>
+    </div>
+
+    <div id="initiative" hidden></div>
+    <div id="combat-log" hidden>
+      <div class="log-head"><span>Log de combate</span><span class="log-hint">L ou Esc para fechar</span></div>
+      <div id="log-lines"></div>
+    </div>
+    <div id="hotbar" hidden>
+      <div id="hotbar-info">
+        <span id="res-action">● Ação</span>
+        <span id="res-bonus">▲ Bônus</span>
+        <span id="res-move"></span>
+        <span id="hotbar-tip"></span>
+        <button id="btn-log" type="button" tabindex="-1" title="Log de combate (L)">Log</button>
+      </div>
+      <div id="hotbar-actions"></div>
+    </div>
+
+    <div id="dialog" hidden>
+      <div id="speaker"></div>
+      <div id="text"></div>
+      <ul id="choices"></ul>
+      <div id="hint">▼</div>
+    </div>
+
+    <div id="title" class="panel-screen">
+      <h1>A Chama do Farol</h1>
+      <p class="subtitle">Um pequeno RPG</p>
+      <div class="menu" id="title-menu">
+        <button id="btn-new" type="button">Novo jogo</button>
+        <button id="btn-continue" type="button">Continuar</button>
+      </div>
+      <p class="controls">Setas/WASD: mover · Enter/Espaço: interagir · Esc: menu<br>Combate: setas ou clique para andar · 1-9: ações · F: fim do turno</p>
+    </div>
+
+    <div id="end-screen" class="panel-screen" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <div class="menu" id="end-buttons"></div>
+    </div>
+
+    <div id="creator" hidden>
+      <div class="cr-head">
+        <h2 id="cr-title">Criação de personagem</h2>
+        <div id="cr-tabs" class="cr-tabs"></div>
+      </div>
+      <div class="cr-body">
+        <div class="cr-left">
+          <canvas id="cr-preview" width="180" height="200" title="Clique para ver o ataque"></canvas>
+          <div class="cr-turn">
+            <button type="button" id="cr-turn-l" title="Girar">◀</button>
+            <button type="button" id="cr-walk">Andar</button>
+            <button type="button" id="cr-turn-r" title="Girar">▶</button>
+          </div>
+          <input id="cr-name" maxlength="12" placeholder="Nome do personagem" autocomplete="off" spellcheck="false">
+          <div id="cr-summary"></div>
+        </div>
+        <div id="cr-content"></div>
+      </div>
+      <div class="cr-foot">
+        <button type="button" id="cr-back">Voltar</button>
+        <button type="button" id="cr-random">Aleatório</button>
+        <span class="cr-spacer"></span>
+        <button type="button" id="cr-done" class="primary">Começar aventura</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch" aria-hidden="true">
+    <div class="dpad">
+      <button data-k="up" tabindex="-1">▲</button>
+      <button data-k="left" tabindex="-1">◀</button>
+      <button data-k="right" tabindex="-1">▶</button>
+      <button data-k="down" tabindex="-1">▼</button>
+    </div>
+    <div class="actions">
+      <button data-k="back" tabindex="-1">Menu</button>
+      <button data-k="ok" tabindex="-1">A</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/monsters.js"></script>
+  <script src="js/scenery.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/creator.js"></script>
+  <script src="js/charpanel.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
