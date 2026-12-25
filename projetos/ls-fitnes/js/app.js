@@ -30,7 +30,7 @@ function desenharIlustracoesFixas() {
   $$('[data-ilustracao]').forEach((el) => {
     el.innerHTML = ilustracao(el.dataset.ilustracao, el.dataset.cor);
   });
-  $$('[data-icone]').forEach((el) => (el.innerHTML = ICONES[el.dataset.icone]));
+  $$('[data-icone]').forEach((el) => (el.innerHTML = ICONES[el.dataset.icone] || ''));
 }
 
 function menuCelular() {
