@@ -32,9 +32,8 @@
   background: var(--superficie);
 }
 .sacola__topo h2 {
-  font-size: 22px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: 20px;
+  font-weight: 700;
 }
 .sacola__topo h2 span {
   color: var(--tinta-2);
@@ -75,7 +74,7 @@
   aspect-ratio: 4 / 5;
   padding: 8px;
   border-radius: var(--raio-pequeno);
-  background: var(--tom);
+  background: var(--suave);
   overflow: hidden;
 }
 .item__imagem img {
@@ -138,7 +137,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--destaque);
+  background: linear-gradient(90deg, var(--ouro), var(--verde));
   transition: width 0.4s ease;
 }
 .resumo__linha {
@@ -162,8 +161,7 @@
 }
 .pedido h3 {
   font-size: 18px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 .campo {
   display: grid;
@@ -229,13 +227,13 @@
   cursor: pointer;
 }
 .opcao input:checked + span {
-  border-color: var(--tinta);
-  background: var(--tinta);
+  border-color: var(--verde);
+  background: var(--verde);
   color: #fff;
 }
 .opcao input:focus-visible + span {
-  outline: 3px solid var(--destaque);
-  outline-offset: 2px;
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
 }
 
 .pedido__nota {
@@ -246,4 +244,78 @@
 }
 .pedido__esvaziar {
   justify-self: center;
+}
+
+/* Endereço pelo CEP */
+
+.endereco {
+  display: grid;
+  gap: 12px;
+}
+.endereco > .campo {
+  padding: 0;
+}
+.campo-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.campo--cep input {
+  max-width: 180px;
+}
+.endereco__status {
+  color: var(--tinta-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+.endereco__status[data-tipo='ok'] {
+  color: var(--verde);
+}
+.endereco__status[data-tipo='erro'] {
+  color: var(--erro);
+}
+
+/* Peça da sacola que esgotou depois de entrar. */
+.item__esgotado {
+  color: var(--erro);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.resumo__linha small {
+  color: var(--tinta-2);
+  font-size: 13px;
+}
+.resumo__desconto {
+  color: var(--verde);
+}
+.resumo__total {
+  padding-top: 8px;
+  border-top: 1px solid var(--linha);
+  font-size: 20px;
+}
+
+.cupom__linha {
+  display: flex;
+  gap: 8px;
+}
+.cupom__linha input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+.cupom__linha .botao {
+  flex: none;
+}
+.cupom__status {
+  font-weight: 500;
+}
+.cupom__status[data-tipo='ok'] {
+  color: var(--verde) !important;
+}
+.cupom__status[data-tipo='erro'] {
+  color: var(--erro) !important;
+}
+.cupom[hidden] {
+  display: none;
 }

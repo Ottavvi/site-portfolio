@@ -10,31 +10,34 @@
 //   novo        true mostra a etiqueta "Novo"
 //   esgotado    true mostra o produto, mas não deixa comprar
 //   cores       cada cor pode ter fotos próprias: { nome, hex, fotos: ['img/produtos/x.jpg'] }
-//   fotos       fotos gerais do produto (usadas se a cor não tiver fotos próprias)
+//   fotos       fotos gerais do produto (usadas se a cor não tiver fotos próprias); com 2 ou mais,
+//               a janela do produto mostra miniaturas e o card troca para a 2ª foto ao passar o mouse
+//   combina     opcional: ids das peças sugeridas em "Complete o look". Sem ele, o site sugere sozinho.
 
 const CATEGORIAS = [
-  { id: 'leggings', nome: 'Leggings', tipo: 'legging', cor: '#e2366f' },
-  { id: 'tops', nome: 'Tops', tipo: 'top', cor: '#8f7fd6' },
-  { id: 'conjuntos', nome: 'Conjuntos', tipo: 'conjunto', cor: '#1f5f6b' },
-  { id: 'shorts', nome: 'Shorts', tipo: 'shorts', cor: '#c0603f' },
-  { id: 'macaquinhos', nome: 'Macaquinhos', tipo: 'macaquinho', cor: '#2a2930' },
-  { id: 'blusas', nome: 'Blusas e jaquetas', tipo: 'jaqueta', cor: '#5b6b3a' }
+  { id: 'leggings', nome: 'Leggings', tipo: 'legging', cor: '#2f4a3a' },
+  { id: 'tops', nome: 'Tops', tipo: 'top', cor: '#c6a35a' },
+  { id: 'conjuntos', nome: 'Conjuntos', tipo: 'conjunto', cor: '#7a5236' },
+  { id: 'shorts', nome: 'Shorts', tipo: 'shorts', cor: '#b98a5e' },
+  { id: 'macaquinhos', nome: 'Macaquinhos', tipo: 'macaquinho', cor: '#3b2a20' },
+  { id: 'blusas', nome: 'Blusas e jaquetas', tipo: 'jaqueta', cor: '#5b6b3a' },
 ];
 
 const COR = {
-  preto: { nome: 'Preto', hex: '#232229' },
-  grafite: { nome: 'Grafite', hex: '#4a4954' },
-  offwhite: { nome: 'Off-white', hex: '#ece5da' },
-  rosa: { nome: 'Rosa-chiclete', hex: '#e2366f' },
-  quartzo: { nome: 'Rosa-quartzo', hex: '#e9b4ba' },
-  vinho: { nome: 'Vinho', hex: '#6d1f3a' },
-  lavanda: { nome: 'Lavanda', hex: '#a99be0' },
-  petroleo: { nome: 'Azul-petróleo', hex: '#1f5f6b' },
-  marinho: { nome: 'Azul-marinho', hex: '#26315c' },
-  menta: { nome: 'Verde-menta', hex: '#9ed9c0' },
-  oliva: { nome: 'Verde-oliva', hex: '#5b6b3a' },
-  terracota: { nome: 'Terracota', hex: '#c0603f' },
-  lima: { nome: 'Lima', hex: '#c9e45a' }
+  // Tons terrosos de exemplo. PROVISÓRIO: troque pelas cores reais de cada peça.
+  preto: { nome: 'Preto', hex: '#26201c' },
+  chocolate: { nome: 'Chocolate', hex: '#4b3428' },
+  offwhite: { nome: 'Off-white', hex: '#ece3d4' },
+  argila: { nome: 'Argila', hex: '#b46a4c' },
+  rose: { nome: 'Rosé', hex: '#c9a08c' },
+  vinho: { nome: 'Vinho', hex: '#6a2c2a' },
+  areia: { nome: 'Areia', hex: '#cdb48f' },
+  musgo: { nome: 'Verde-musgo', hex: '#4e5a37' },
+  caramelo: { nome: 'Caramelo', hex: '#a26a3a' },
+  salvia: { nome: 'Sálvia', hex: '#9aa585' },
+  oliva: { nome: 'Verde-oliva', hex: '#66703f' },
+  terracota: { nome: 'Terracota', hex: '#a9532f' },
+  mostarda: { nome: 'Mostarda', hex: '#b98d2f' },
 };
 
 const TODOS_TAMANHOS = ['PP', 'P', 'M', 'G', 'GG'];
@@ -48,11 +51,12 @@ const PRODUTOS = [
     preco: 129.9,
     precoAntigo: null,
     novo: false,
-    cores: [COR.preto, COR.vinho, COR.oliva, COR.marinho],
+    cores: [COR.oliva, COR.preto, COR.vinho, COR.caramelo],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'A legging básica que vai com tudo: cintura alta, compressão média e toque macio.',
     detalhes: ['Cintura alta com cós duplo', 'Poliamida com elastano', 'Compressão média'],
-    fotos: []
+    fotos: [],
+    combina: ['top-nadador', 'jaqueta-corta-vento'], // peças sugeridas em "Complete o look" (opcional)
   },
   {
     id: 'legging-cos-trancado',
@@ -62,11 +66,11 @@ const PRODUTOS = [
     preco: 149.9,
     precoAntigo: null,
     novo: true,
-    cores: [COR.rosa, COR.preto, COR.lavanda],
+    cores: [COR.argila, COR.preto, COR.areia],
     tamanhos: ['P', 'M', 'G', 'GG'],
     descricao: 'Cós com amarração trançada na frente, que modela a cintura sem apertar.',
     detalhes: ['Cós trançado', 'Tecido de secagem rápida', 'Compressão alta'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'legging-recorte-lateral',
@@ -76,11 +80,11 @@ const PRODUTOS = [
     preco: 139.9,
     precoAntigo: 169.9,
     novo: false,
-    cores: [COR.grafite, COR.petroleo],
+    cores: [COR.chocolate, COR.musgo],
     tamanhos: ['PP', 'P', 'M', 'G'],
     descricao: 'Recortes nas laterais que alongam a silhueta, com bolso para o celular.',
     detalhes: ['Bolso lateral', 'Recortes de tela respirável', 'Compressão média'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'top-nadador',
@@ -90,11 +94,11 @@ const PRODUTOS = [
     preco: 79.9,
     precoAntigo: null,
     novo: false,
-    cores: [COR.preto, COR.rosa, COR.offwhite, COR.menta],
+    cores: [COR.argila, COR.preto, COR.offwhite, COR.salvia],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'Costas nadador e bojo removível, para treinos de média intensidade.',
     detalhes: ['Bojo removível', 'Costas nadador', 'Sustentação média'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'top-alca-cruzada',
@@ -104,11 +108,11 @@ const PRODUTOS = [
     preco: 89.9,
     precoAntigo: null,
     novo: true,
-    cores: [COR.lavanda, COR.terracota, COR.preto],
+    cores: [COR.areia, COR.terracota, COR.preto],
     tamanhos: ['P', 'M', 'G'],
     descricao: 'Alças finas cruzadas nas costas e faixa elástica larga na base.',
     detalhes: ['Alças cruzadas', 'Faixa larga na base', 'Sustentação média'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'top-longline',
@@ -118,11 +122,11 @@ const PRODUTOS = [
     preco: 99.9,
     precoAntigo: 119.9,
     novo: false,
-    cores: [COR.petroleo, COR.quartzo],
+    cores: [COR.musgo, COR.rose],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'Comprimento um pouco maior, que dá mais segurança em treinos de impacto.',
     detalhes: ['Modelo longline', 'Sustentação alta', 'Bojo fixo'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'conjunto-treino-total',
@@ -132,11 +136,11 @@ const PRODUTOS = [
     preco: 199.9,
     precoAntigo: 229.8,
     novo: false,
-    cores: [COR.preto, COR.rosa, COR.petroleo],
+    cores: [COR.musgo, COR.preto, COR.argila],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'Top nadador + legging essencial na mesma cor, com preço especial no conjunto.',
     detalhes: ['Top + legging', 'Poliamida com elastano', 'Mesma cor nas duas peças'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'conjunto-shorts-top',
@@ -146,11 +150,11 @@ const PRODUTOS = [
     preco: 169.9,
     precoAntigo: null,
     novo: true,
-    cores: [COR.lavanda, COR.menta, COR.terracota],
+    cores: [COR.areia, COR.salvia, COR.terracota],
     tamanhos: ['P', 'M', 'G'],
     descricao: 'Shorts biker com top de alça cruzada, feito para os dias de calor.',
     detalhes: ['Shorts + top', 'Tecido leve', 'Secagem rápida'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'shorts-biker',
@@ -160,11 +164,11 @@ const PRODUTOS = [
     preco: 89.9,
     precoAntigo: null,
     novo: false,
-    cores: [COR.preto, COR.grafite, COR.vinho],
+    cores: [COR.chocolate, COR.preto, COR.vinho],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'Comprimento até o meio da coxa, cintura alta e tecido que não sobe.',
     detalhes: ['Cintura alta', 'Barra com acabamento a laser', 'Compressão média'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'shorts-corrida',
@@ -175,11 +179,11 @@ const PRODUTOS = [
     precoAntigo: null,
     novo: false,
     esgotado: true,
-    cores: [COR.marinho, COR.rosa],
+    cores: [COR.caramelo, COR.argila],
     tamanhos: ['P', 'M', 'G'],
     descricao: 'Shorts leve por fora com bermuda de compressão por dentro.',
     detalhes: ['2 em 1', 'Bolso interno', 'Tecido leve'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'macaquinho-fit',
@@ -189,11 +193,11 @@ const PRODUTOS = [
     preco: 179.9,
     precoAntigo: null,
     novo: true,
-    cores: [COR.preto, COR.oliva, COR.quartzo],
+    cores: [COR.rose, COR.preto, COR.oliva],
     tamanhos: ['P', 'M', 'G', 'GG'],
     descricao: 'Peça única com bojo embutido: é vestir e ir treinar.',
     detalhes: ['Bojo embutido', 'Costas abertas', 'Compressão média'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'regata-dry',
@@ -203,11 +207,11 @@ const PRODUTOS = [
     preco: 69.9,
     precoAntigo: null,
     novo: false,
-    cores: [COR.offwhite, COR.preto, COR.lima],
+    cores: [COR.offwhite, COR.preto, COR.mostarda],
     tamanhos: ['PP', 'P', 'M', 'G', 'GG'],
     descricao: 'Regata solta de tecido leve, para usar por cima do top.',
     detalhes: ['Modelagem solta', 'Tecido dry fit', 'Leve e respirável'],
-    fotos: []
+    fotos: [],
   },
   {
     id: 'jaqueta-corta-vento',
@@ -221,6 +225,6 @@ const PRODUTOS = [
     tamanhos: ['P', 'M', 'G'],
     descricao: 'Leve, dobra na própria bolsa e protege do vento no treino ao ar livre.',
     detalhes: ['Repele água', 'Dobra na própria bolsa', 'Zíper frontal'],
-    fotos: []
-  }
+    fotos: [],
+  },
 ];

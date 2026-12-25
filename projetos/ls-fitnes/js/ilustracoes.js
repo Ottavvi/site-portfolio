@@ -3,8 +3,8 @@
 
 function misturar(hex, alvo, fator) {
   const n = parseInt(hex.slice(1), 16);
-  const canais = [n >> 16, (n >> 8) & 255, n & 255].map(c => Math.round(c + (alvo - c) * fator));
-  return `#${canais.map(c => c.toString(16).padStart(2, '0')).join('')}`;
+  const canais = [n >> 16, (n >> 8) & 255, n & 255].map((c) => Math.round(c + (alvo - c) * fator));
+  return `#${canais.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 const escurecer = (hex, fator) => misturar(hex, 0, fator);
 const clarear = (hex, fator) => misturar(hex, 255, fator);
@@ -32,7 +32,7 @@ const FORMAS = {
     <path d="M66 40 100 30l34 10 10 170H56z" fill="${c}"/>
     <path d="M86 33 100 48l14-15" fill="none" stroke="${e}" stroke-width="4" stroke-linejoin="round"/>
     <path d="M100 48v162" stroke="${e}" stroke-width="3"/>
-    <path d="M56 196h88v14H56z" fill="${e}"/>`
+    <path d="M56 196h88v14H56z" fill="${e}"/>`,
 };
 FORMAS.conjunto = (c, e) =>
   `<g transform="translate(40 0) scale(.6)">${FORMAS.top(c, e)}</g>
@@ -50,4 +50,4 @@ function ilustracao(tipo, cor) {
 }
 
 // Fundo suave da imagem, puxado da cor da peça.
-const fundoDaCor = cor => clarear(cor, 0.82);
+const fundoDaCor = (cor) => clarear(cor, 0.82);

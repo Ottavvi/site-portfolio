@@ -1,24 +1,31 @@
 /* Cores, tipografia, botões e peças reutilizadas em todo o site. */
 
 :root {
-  --fundo: #fbf8f6;
+  color-scheme: light; /* o site é claro: avisa o navegador para não inventar um modo escuro */
+  /* Paleta: branco, marrom, verde e dourado. */
+  --fundo: #fcfaf6; /* branco quente */
   --superficie: #ffffff;
-  --suave: #f4eeeb;
-  --tinta: #1d1b26;
-  --tinta-2: #5f5a6b;
-  --linha: #e8e0dc;
-  --destaque: #e2366f;
-  --destaque-escuro: #b91f55;
-  --lima: #d4f25c;
-  --whats: #1f9d55;
-  --erro: #c4262e;
+  --suave: #f4eee3; /* creme, fundo das fotos */
+  --tinta: #2f2219; /* marrom-café, textos */
+  --tinta-2: #75675b; /* marrom claro, textos de apoio */
+  --linha: #e9e1d4;
+  --verde: #2f4a3a; /* botões principais */
+  --verde-escuro: #223829;
+  --verde-suave: #e4ebe3;
+  --ouro: #c6a35a; /* detalhes, etiquetas, ícones */
+  --ouro-texto: #8a6a28; /* dourado legível para textos pequenos */
+  --ouro-suave: #f5ecd7;
+  --destaque: var(--ouro-texto);
+  --whats: var(--verde);
+  --erro: #b3362b;
 
-  --fonte-titulo: 'Archivo', system-ui, sans-serif;
+  --fonte-titulo: 'Manrope', system-ui, sans-serif;
+  --fonte-enfase: 'Instrument Serif', Georgia, serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
 
-  --raio: 14px;
-  --raio-pequeno: 8px;
-  --sombra: 0 18px 40px -18px rgb(29 27 38 / 0.28);
+  --raio: 18px;
+  --raio-pequeno: 10px;
+  --sombra: 0 24px 48px -24px rgb(47 34 25 / 0.28);
   --largura: 1200px;
   --margem: clamp(16px, 4vw, 32px);
 }
@@ -58,8 +65,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--fonte-titulo);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -83,8 +91,8 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--destaque);
-  outline-offset: 2px;
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,7 +161,7 @@ button {
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 15px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-decoration: none;
   transition:
     background 0.2s,
@@ -170,28 +178,28 @@ button {
 }
 
 .botao--principal {
-  background: var(--tinta);
+  background: var(--verde);
   color: #fff;
 }
 .botao--principal:hover:not(:disabled) {
-  background: var(--destaque);
+  background: var(--verde-escuro);
 }
 
 .botao--contorno {
-  border-color: var(--tinta);
+  border: 1.5px solid var(--linha);
+  background: var(--superficie);
   color: var(--tinta);
 }
 .botao--contorno:hover {
-  background: var(--tinta);
-  color: #fff;
+  border-color: var(--tinta);
 }
 
 .botao--whats {
-  background: var(--whats);
+  background: var(--verde);
   color: #fff;
 }
 .botao--whats:hover {
-  background: #17803f;
+  background: var(--verde-escuro);
 }
 
 .botao--largo {
@@ -227,23 +235,36 @@ button {
   text-underline-offset: 3px;
 }
 .link:hover {
-  color: var(--destaque);
+  color: var(--tinta);
 }
 
 .sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--destaque);
+  letter-spacing: 0.16em;
+  color: var(--ouro-texto);
+}
+.sobretitulo::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--ouro);
 }
 
 .titulo-secao {
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight: 800;
-  font-stretch: 85%;
-  text-transform: uppercase;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+}
+.titulo-secao em {
+  font-family: var(--fonte-enfase);
+  font-weight: 400;
+  font-size: 1.12em;
+  color: var(--ouro-texto);
 }
 
 .secao {
@@ -266,7 +287,7 @@ button {
   font-size: 0.85em;
 }
 .preco__atual {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .etiquetas {
@@ -278,19 +299,19 @@ button {
   gap: 6px;
 }
 .etiqueta {
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: var(--lima);
+  background: var(--superficie);
   color: var(--tinta);
   font-family: var(--fonte-titulo);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .etiqueta--oferta {
-  background: var(--destaque);
-  color: #fff;
+  background: var(--ouro);
+  color: var(--tinta);
 }
 .etiqueta--esgotado {
   background: var(--tinta);

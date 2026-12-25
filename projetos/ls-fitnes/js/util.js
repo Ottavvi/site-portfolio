@@ -3,10 +3,10 @@
 const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 
-const esc = texto =>
-  String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const esc = (texto) =>
+  String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const formatarPreco = valor => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const formatarPreco = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 function textoParcelas(preco) {
   const n = Math.min(LOJA.parcelasSemJuros, Math.floor(preco / LOJA.parcelaMinima));
@@ -18,7 +18,7 @@ function linkWhatsApp(mensagem) {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 }
 
-const buscarProduto = id => PRODUTOS.find(p => p.id === id);
+const buscarProduto = (id) => PRODUTOS.find((p) => p.id === id);
 const fotosDaCor = (produto, cor) => (cor.fotos && cor.fotos.length ? cor.fotos : produto.fotos || []);
 
 let temporizadorAviso;
@@ -45,5 +45,22 @@ const armazenamento = {
     } catch {
       /* navegação privada: segue sem salvar */
     }
-  }
+  },
 };
+
+// Texto sem acentos e em minúsculas, para a busca achar "calca" em "Calça".
+const normalizar = (texto) =>
+  String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+// Contador de visitas (GoatCounter). Só conta se LOJA.goatcounter estiver preenchido.
+// Cada evento aparece no painel do GoatCounter com o nome dado aqui (ex.: "produto/legging-essencial").
+function registrar(evento, titulo = evento) {
+  try {
+    window.goatcounter?.count?.({ path: evento, title: titulo, event: true });
+  } catch {
+    /* contador fora do ar: o site segue normalmente */
+  }
+}
